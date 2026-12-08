@@ -1,1 +1,1 @@
-{"name":"Chessdoku Unlimited","short_name":"Chessdoku","start_url":"./","scope":"./","display":"standalone","background_color":"#182521","theme_color":"#182521","icons":[{"src":"icon.svg?v=59","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{"name":"Chessdoku","short_name":"Chessdoku","start_url":"./","scope":"./","display":"standalone","background_color":"#182521","theme_color":"#182521","icons":[{"src":"icon.svg?v=59","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
