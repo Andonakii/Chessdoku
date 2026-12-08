@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id),colors=['#39a35d','#ffd447','#4279ef','#
 let audio=null,muted=false,streak=0,lastTick=0;try{muted=localStorage.getItem('chessdoku-muted')==='1'}catch(e){}
 function tone(notes){if(muted)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{});let t=audio.currentTime;notes.forEach(([f,d,delay,vol])=>{let o=audio.createOscillator(),a=audio.createGain();o.type='sine';o.frequency.value=f;o.connect(a);a.connect(audio.destination);let s=t+delay;a.gain.setValueAtTime(.0001,s);a.gain.exponentialRampToValueAtTime(vol||.07,s+.008);a.gain.exponentialRampToValueAtTime(.0001,s+d);o.start(s);o.stop(s+d+.01)})}catch(e){}}
 let musicOn=true;try{musicOn=localStorage.getItem('chessdoku-music')!=='0'}catch(e){}
-const recordings=['Nos.%201-3.mp3','Nos.%204-6.mp3'].map(src=>{const a=new Audio(src);a.preload='auto';a.volume=.35;return a});let track=0;
+const recordings=['Nos.%201-3.mp3','Nos.%204-6.mp3'].map(src=>{const a=new Audio(src);a.preload='auto';a.volume=.08;return a});let track=0;
 for(let i=0;i<recordings.length;i++)recordings[i].addEventListener('ended',()=>{recordings[i].currentTime=0;track=(i+1)%recordings.length;startMusic()});
 function stopMusic(){recordings.forEach(a=>a.pause())}
 function startMusic(){if(!musicOn||document.hidden)return;const a=recordings[track];if(a.paused)a.play().catch(()=>{})}
